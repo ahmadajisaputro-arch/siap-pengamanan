@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISTEM PELAPORAN PENGAMANAN TERPADU - LAPAS KELAS IIA MAGELANG</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: rgba(23, 32, 54, 0.8);
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-green: #10b981;
+      --accent-wa: #25d366;
+      --text-glow: 0 0 10px rgba(0, 242, 254, 0.5);
+      --border-color: rgba(0, 242, 254, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 10% 10%, rgba(79, 172, 254, 0.12) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(0, 242, 254, 0.12) 0px, transparent 50%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #e2e8f0;
+      padding: 20px 15px 50px 15px;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    /* HEADER UTAMA DASHBOARD */
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    .dashboard-title {
+      font-family: 'Orbitron', sans-serif;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1.5px;
+      text-shadow: var(--text-glow);
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .dashboard-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      margin: 0;
+      text-transform: uppercase;
+      text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+    }
+
+    /* TOMBOL NAVIGASI / TAB UTAMA (2 MENU UTAMA) */
+    .nav-buttons-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(23, 32, 54, 0.6);
+      color: #94a3b8;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #000000;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+
+    /* KARTU KONTEN */
+    .card-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      padding: 28px;
+      margin-bottom: 25px;
+      display: none;
+    }
+
+    .card-content.active {
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 1.1rem;
+      text-shadow: var(--text-glow);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-top: 0;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(0, 242, 254, 0.3);
+      padding-bottom: 6px;
+    }
+
+    .form-group, .mb-3 {
+      margin-bottom: 16px;
+    }
+
+    label, .form-label {
+      display: block;
+      font-weight: 600;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .sub-label {
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    input[type="file"], select, input[type="text"], input[type="number"], input[type="date"], textarea, .form-control, .form-select {
+      width: 100%;
+      background-color: rgba(15, 23, 42, 0.6) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #f8fafc !important;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    /* WARNA PLACEHOLDER BIRU NEON */
+    input::placeholder, textarea::placeholder {
+      color: var(--accent-cyan) !important;
+      opacity: 0.75;
+    }
+
+    input[type="text"] {
+      text-transform: capitalize;
+    }
+
+    input:focus, select:focus, textarea:focus, .form-control:focus, .form-select:focus {
+      background-color: rgba(15, 23, 42, 0.85) !important;
+      border-color: var(--accent-cyan) !important;
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.3) !important;
+      color: #ffffff !important;
+      outline: none;
+    }
+
+    select option {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 576px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-container {
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #000;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    }
+
+    /* TOMBOL-TOMBOL AKSI */
+    .btn-custom {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.3s ease;
+      color: white;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #000;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    }
+    .btn-blue:hover {
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.7);
+      transform: translateY(-2px);
+      color: #000;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+      color: #fff;
+    }
+    .btn-green:hover {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+      color: #fff;
+    }
+    .btn-wa:hover {
+      box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-secondary-custom {
+      background: rgba(100, 116, 139, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .btn-secondary-custom:hover {
+      background: rgba(100, 116, 139, 0.5);
+      color: #fff;
+    }
+
+    .btn-outline-glow {
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: transparent;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-glow:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background: rgba(23, 32, 54, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-badge {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      background: transparent;
+      color: #64748b;
+      margin: 0 4px;
+      transition: all 0.3s ease;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+    }
+
+    .step-badge.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #000;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
+    .status-text {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .output-container, #outputAstekpam {
+      background: #030712 !important;
+      border: 1px solid var(--border-color) !important;
+      border-radius: 12px;
+      padding: 16px;
+      color: #38bdf8 !important;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .copied-text {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+      text-shadow: var(--text-glow);
+    }
+
+    .badge-info-unit {
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    /* COPYRIGHT FOOTER */
+    .footer-copyright {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.8rem;
+      color: #64748b;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+
+  <!-- DASHBOARD HEADER -->
+  <div class="dashboard-header">
+    <h1 class="dashboard-title">
+      <i class="fa-solid fa-shield-halved me-2 text-info"></i>
+      SISTEM PELAPORAN PENGAMANAN TERPADU
+    </h1>
+    <h2 class="dashboard-subtitle">LAPAS KELAS IIA MAGELANG</h2>
+  </div>
+
+  <!-- NAVIGASI TAB UTAMA (2 MENU UTAMA) -->
+  <div class="nav-buttons-container">
+    <button class="nav-btn active" id="btnTab1" onclick="switchMainTab(1)">
+      <i class="fa-solid fa-camera-retro"></i> ASTEKPAM
+    </button>
+    <button class="nav-btn" id="btnTab2" onclick="switchMainTab(2)">
+      <i class="fa-solid fa-file-pen"></i> LAPORAN HARIAN
+    </button>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: LAPORAN ASTEKPAM                                                   -->
+  <!-- ========================================================================= -->
+  <div id="mainTab1" class="card-content active">
+
+    <div class="step-indicator">
+      <div id="badgeAstekSub1" class="step-badge active" onclick="goToAstekSubPage(1)">1. Template Foto</div>
+      <div id="badgeAstekSub2" class="step-badge" onclick="goToAstekSubPage(2)">2. Laporan Teks</div>
+    </div>
+
+    <!-- SUB HALAMAN 1: PEMBUAT TEMPLATE FOTO -->
+    <div id="astekSub1">
+      <h2><i class="fa-solid fa-camera-retro me-2"></i>Langkah 1: Pembuat Template Foto ASTEKPAM</h2>
+      
+      <div class="form-group">
+        <label>1. Foto Atas (Apel Sebelum Bertugas):</label>
+        <input type="file" id="imgTopInput" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <label>2. Foto Bawah (Apel Serah Terima):</label>
+        <input type="file" id="imgBottomInput" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <label>3. Giliran Regu Pengamanan (Untuk Teks Template):</label>
+        <select id="shiftSelectBanner">
+          <option value="REGU PENGAMANAN DINAS PAGI">REGU PENGAMANAN DINAS PAGI</option>
+          <option value="REGU PENGAMANAN DINAS SIANG">REGU PENGAMANAN DINAS SIANG</option>
+          <option value="REGU PENGAMANAN DINAS MALAM" selected>REGU PENGAMANAN DINAS MALAM</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>4. Ganti Latar Belakang (Pilihan):</label>
+        <input type="file" id="bgInput" accept="image/*">
+        <span class="status-text">*Latar belakang bawaan otomatis memuat dari Google Drive.</span>
+      </div>
+
+      <div class="canvas-container">
+        <label><i class="fa-solid fa-eye me-1"></i> Pratinjau Langsung Template:</label>
+        <canvas id="mainCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <button id="btnDownloadBanner" class="btn-custom btn-blue"><i class="fa-solid fa-download me-2"></i>Unduh Template (Resolusi Tinggi)</button>
+      <button onclick="goToAstekSubPage(2)" class="btn-custom btn-green"><i class="fa-solid fa-arrow-right me-2"></i>Lanjutkan Membuat Laporan Teks</button>
+    </div>
+
+    <!-- SUB HALAMAN 2: FORM LAPORAN TEKS ASTEKPAM -->
+    <div id="astekSub2" style="display: none;">
+      <h2><i class="fa-solid fa-file-pen me-2"></i>Langkah 2: Formulir Laporan Teks ASTEKPAM</h2>
+
+      <h3><i class="fa-regular fa-clock me-1"></i> 1. WAKTU & GILIRAN KERJA</h3>
+      <div class="form-group">
+        <label>Pilih Giliran Kerja Astekpam:</label>
+        <select id="shiftReport">
+          <option value="PAGI">PAGI (Serah Terima Rupam Malam ke Rupam Pagi)</option>
+          <option value="SIANG">SIANG (Serah Terima Rupam Pagi ke Rupam Siang)</option>
+          <option value="MALAM" selected>MALAM (Serah Terima Rupam Siang ke Rupam Malam)</option>
+        </select>
+      </div>
+
+      <h3><i class="fa-solid fa-users me-1"></i> A. JUMLAH PENGHUNI</h3>
+      <label class="sub-label">1. Penghuni di Dalam Lapas</label>
+      <div class="grid">
+        <div><label>Tahanan Dalam:</label><input type="number" id="tahananDalam" placeholder="0"></div>
+        <div><label>Narapidana Dalam:</label><input type="number" id="napiDalam" placeholder="0"></div>
+      </div>
+
+      <label class="sub-label" style="margin-top: 12px;">2. Penghuni di Luar Lapas</label>
+      <div class="grid">
+        <div><label>Tahanan Luar:</label><input type="number" id="tahananLuar" placeholder="0"></div>
+        <div><label>Narapidana Luar:</label><input type="number" id="napiLuar" placeholder="0"></div>
+      </div>
+      <div class="form-group" style="margin-top: 8px;">
+        <label>Keterangan Penghuni Luar:</label>
+        <input type="text" id="ketPenghuniLuar" placeholder="Contoh: Rawat Inap di Rumah Sakit">
+      </div>
+
+      <h3><i class="fa-solid fa-user-shield me-1"></i> B. PERSONEL PENGAMANAN</h3>
+      <div class="grid">
+        <div><label>Jumlah Rupam:</label><input type="number" id="jmlRupam" placeholder="0"></div>
+        <div><label>Jumlah Piket:</label><input type="number" id="jmlPiket" placeholder="0"></div>
+      </div>
+      <div class="grid">
+        <div><label>Jumlah Hadir:</label><input type="number" id="jmlHadir" placeholder="0"></div>
+        <div><label>Keterangan Hadir:</label><input type="text" id="ketHadir" placeholder="Contoh: hadir lengkap."></div>
+      </div>
+
+      <label style="margin-top: 15px; font-weight: bold; font-size: 13px; display: block; color: var(--accent-cyan);">RINCIAN TUGAS PERSONEL:</label>
+      <div class="grid">
+        <div><label>Karupam:</label><input type="text" id="karupam" placeholder="Nama Karupam"></div>
+        <div><label>Wakarupam:</label><input type="text" id="wakarupam" placeholder="Nama Wakarupam"></div>
+      </div>
+      <div class="grid">
+        <div><label>P2U (Petugas 1):</label><input type="text" id="p2u1" placeholder="Nama Petugas 1"></div>
+        <div><label>P2U (Petugas 2):</label><input type="text" id="p2u2" placeholder="Nama Petugas 2"></div>
+      </div>
+      <div class="grid">
+        <div><label>Wisma BC:</label><input type="text" id="wismaBC" placeholder="Nama Petugas"></div>
+        <div><label>Wisma D:</label><input type="text" id="wismaD" placeholder="Nama Petugas"></div>
+      </div>
+      <div class="grid">
+        <div><label>Wisma E:</label><input type="text" id="wismaE" placeholder="Nama Petugas"></div>
+        <div><label>Wisma A (Pagi):</label><input type="text" id="wismaAPagi" placeholder="Nama Petugas Pagi"></div>
+      </div>
+      <div class="grid">
+        <div><label>Wisma A (Siang):</label><input type="text" id="wismaASiang" placeholder="Nama Petugas Siang"></div>
+        <div><label>Pos Menara 1:</label><input type="text" id="pos1" placeholder="Nama / -"></div>
+      </div>
+      <div class="grid">
+        <div><label>Pos Menara 2:</label><input type="text" id="pos2" placeholder="Nama / -"></div>
+        <div><label>Pos Menara 3:</label><input type="text" id="pos3" placeholder="Nama / -"></div>
+      </div>
+      <div class="grid">
+        <div><label>Pos Menara 4:</label><input type="text" id="pos4" placeholder="Nama / -"></div>
+        <div><label>Petugas Piket:</label><input type="text" id="piketTambahan" placeholder="Nama Piket"></div>
+      </div>
+      <div class="grid">
+        <div><label>Perwira Pengawas:</label><input type="text" id="waspas" placeholder="Contoh: Kasi Kamtib"></div>
+        <div></div>
+      </div>
+
+      <label style="margin-top: 10px; font-weight: bold; font-size: 12px; display: block; color: var(--accent-cyan);">Staf KPLP:</label>
+      <div class="grid">
+        <div><label>Pagi:</label><input type="text" id="kplpPagi" placeholder="Nama Staf Pagi"></div>
+        <div><label>Siang:</label><input type="text" id="kplpSiang" placeholder="Nama Staf Siang"></div>
+      </div>
+
+      <h3><i class="fa-solid fa-clipboard-check me-1"></i> C. CATATAN / SITUASI</h3>
+      <div class="form-group">
+        <label>Kondisi Barang Inventaris:</label>
+        <input type="text" id="inventaris" value="Inventaris dalam keadaan lengkap dan baik.">
+      </div>
+      <div class="form-group">
+        <label>Situasi Lapas:</label>
+        <input type="text" id="situasi" value="Situasi Lapas dalam keadaan aman dan kondusif.">
+      </div>
+
+      <button onclick="generateReportAstekpam()" class="btn-custom btn-green"><i class="fa-solid fa-gear me-2"></i>Buat Laporan Teks</button>
+      <button onclick="goToAstekSubPage(1)" class="btn-custom btn-secondary-custom"><i class="fa-solid fa-arrow-left me-2"></i>Kembali ke Pembuat Template Foto</button>
+
+      <div id="resultAreaAstekpam" style="display: none;">
+        <label style="margin-top: 20px; color: var(--accent-cyan); font-weight: bold;"><i class="fa-brands fa-whatsapp me-1"></i> Hasil Pesan WhatsApp (Siap Kirim):</label>
+        <textarea id="outputAstekpam" rows="18" readonly></textarea>
+        
+        <button onclick="sendToWhatsAppAstekpam()" class="btn-custom btn-wa"><i class="fa-brands fa-whatsapp me-2"></i>Kirim Langsung ke WhatsApp</button>
+        <button onclick="copyToClipboardAstekpam()" class="btn-custom btn-blue"><i class="fa-solid fa-copy me-2"></i>Salin Teks Saja</button>
+        <div id="copiedNoticeAstekpam" class="copied-text">✓ Teks berhasil disalin ke papan klip!</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: LAPORAN HARIAN (DENGAN 2 SUBMENU: KEGIATAN & KEAMANAN)             -->
+  <!-- ========================================================================= -->
+  <div id="mainTab2" class="card-content">
+    
+    <!-- SUBMENU NAVIGATION -->
+    <div class="step-indicator">
+      <div id="badgeSubHarian1" class="step-badge active" onclick="switchHarianSub(1)"><i class="fa-solid fa-file-pen me-1"></i> Laporan Kegiatan</div>
+      <div id="badgeSubHarian2" class="step-badge" onclick="switchHarianSub(2)"><i class="fa-solid fa-shield me-1"></i> Laporan Keamanan</div>
+    </div>
+
+    <!-- SUBMENU 1: LAPORAN KEGIATAN -->
+    <div id="harianSub1">
+      <h2><i class="fa-solid fa-file-pen me-2"></i>Formulir Laporan Kegiatan</h2>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label"><i class="fa-solid fa-sitemap me-1"></i> Unit Eselon IV / Regu</label>
+          <select id="eselon4" class="form-select" onchange="onEselon4Change()">
+            <option value="">-- Pilih Unit Eselon IV / Regu --</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label"><i class="fa-solid fa-layer-group me-1"></i> Subseksi / Urusan / Pos</label>
+          <select id="eselon5" class="form-select" disabled>
+            <option value="">-- Pilih Subseksi / Urusan / Pos (Pilihan) --</option>
+          </select>
+          <div id="unitInfoBadge" class="badge-info-unit d-none">
+            <i class="fa-solid fa-circle-info me-1"></i>KPLP, Regu Pengamanan, & Administrasi Kamtib bisa langsung melapor tanpa memilih anak unit.
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-regular fa-calendar-days me-1"></i> Tanggal Pelaksanaan</label>
+          <input type="date" id="tglKegiatan" class="form-control">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-solid fa-pen-to-square me-1"></i> Nama / Uraian Kegiatan</label>
+          <textarea id="namaKegiatan" class="form-control" rows="2" placeholder="Contoh: Pemeriksaaan Kesehatan Terhadap Tahanan Baru"></textarea>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-solid fa-user-shield me-1"></i> Petugas / Tim</label>
+          <div id="containerPetugas">
+            <div class="input-group mb-2">
+              <input type="text" class="form-control input-petugas" placeholder="Masukkan nama petugas...">
+              <button class="btn btn-outline-danger btn-remove-petugas d-none" onclick="removeField(this)"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-glow mt-1" id="btnAddPetugas" onclick="addPetugasField()"><i class="fa-solid fa-plus me-1"></i> Tambah Petugas</button>
+        </div>
+
+        <div class="col-12">
+          <div class="p-3 border rounded-3" style="border-color: rgba(0, 242, 254, 0.3) !important; background: rgba(0, 0, 0, 0.2);">
+            
+            <div class="mb-3">
+              <label class="form-label"><i class="fa-solid fa-building-flag me-1 text-info"></i> Instansi Eksternal (Angka / Keterangan)</label>
+              <div id="containerInstansi">
+                <div class="input-group mb-2">
+                  <input type="text" class="form-control" id="instansiKegiatan" placeholder="Contoh: 1 (atau - jika tidak ada)">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label"><i class="fa-solid fa-users me-1 text-info"></i> Jumlah WBP (Orang)</label>
+              <input type="number" id="jumlahWBP" class="form-control" placeholder="0" min="0">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-solid fa-clipboard-list me-1"></i> Catatan / Keterangan</label>
+          <textarea id="catatanTambahan" class="form-control" rows="3" placeholder="Contoh: Kegiatan dilaksanakan dalam keadaan tertib dan aman."></textarea>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2 mt-4">
+        <button class="btn-custom btn-blue py-3" onclick="generateReportKegiatan()"><i class="fa-solid fa-bolt me-2"></i>Buat Laporan Kegiatan</button>
+      </div>
+
+      <div id="resultAreaKegiatan" class="mt-4 d-none">
+        <label class="form-label text-info fw-bold fs-6"><i class="fa-solid fa-square-poll-vertical me-2"></i>Hasil Laporan Siap Kirim:</label>
+        <div id="outputReportKegiatan" class="output-container mb-3"></div>
+        <div class="d-flex gap-3">
+          <button class="btn-custom btn-blue flex-fill py-2" onclick="copyToClipboardKegiatan()"><i class="fa-solid fa-copy me-2"></i>Salin Teks</button>
+          <button class="btn-custom btn-wa flex-fill py-2" onclick="sendToWhatsAppKegiatan()"><i class="fa-brands fa-whatsapp me-2"></i>Kirim ke WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMENU 2: LAPORAN KEAMANAN -->
+    <div id="harianSub2" style="display: none;">
+      <h2><i class="fa-solid fa-shield me-2"></i>Formulir Laporan Keamanan</h2>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label"><i class="fa-solid fa-sitemap me-1"></i> Unit / Regu Pengamanan</label>
+          <select id="pengamananRegu" class="form-select">
+            <option value="REGU PENGAMANAN I">REGU PENGAMANAN I</option>
+            <option value="REGU PENGAMANAN II">REGU PENGAMANAN II</option>
+            <option value="REGU PENGAMANAN III">REGU PENGAMANAN III</option>
+            <option value="REGU PENGAMANAN IV">REGU PENGAMANAN IV</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label"><i class="fa-solid fa-layer-group me-1"></i> Pos / Lokasi</label>
+          <input type="text" id="pengamananPos" class="form-control" placeholder="Contoh: Pos I / Pintu Utama">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-regular fa-calendar-days me-1"></i> Tanggal Pelaksanaan</label>
+          <input type="date" id="tglPengamanan" class="form-control">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-solid fa-user-shield me-1"></i> Petugas Jaga</label>
+          <input type="text" id="pengamananPetugas" class="form-control" placeholder="Masukkan nama petugas jaga...">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label"><i class="fa-solid fa-clipboard-list me-1"></i> Isi Laporan Keamanan</label>
+          <textarea id="pengamananIsi" class="form-control" rows="3" placeholder="Tuliskan isi laporan situasi keamanan di sini..."></textarea>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2 mt-4">
+        <button class="btn-custom btn-blue py-3" onclick="generateReportPengamanan()"><i class="fa-solid fa-bolt me-2"></i>Buat Laporan Keamanan</button>
+      </div>
+
+      <div id="resultAreaPengamanan" class="mt-4 d-none">
+        <label class="form-label text-info fw-bold fs-6"><i class="fa-solid fa-square-poll-vertical me-2"></i>Hasil Laporan Siap Kirim:</label>
+        <div id="outputReportPengamanan" class="output-container mb-3"></div>
+        <div class="d-flex gap-3">
+          <button class="btn-custom btn-blue flex-fill py-2" onclick="copyToClipboardPengamanan()"><i class="fa-solid fa-copy me-2"></i>Salin Teks</button>
+          <button class="btn-custom btn-wa flex-fill py-2" onclick="sendToWhatsAppPengamanan()"><i class="fa-brands fa-whatsapp me-2"></i>Kirim ke WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT FOOTER -->
+  <div class="footer-copyright">
+    &copy; 2026 ahmadajisaputro. All rights reserved.
+  </div>
+
+</div>
+
+
+<!-- Bootstrap 5 JS Bundle dengan Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // NAVIGASI TAB UTAMA (2 TAB)
+  function switchMainTab(tabNum) {
+    document.getElementById('mainTab1').classList.toggle('active', tabNum === 1);
+    document.getElementById('mainTab2').classList.toggle('active', tabNum === 2);
+
+    document.getElementById('btnTab1').classList.toggle('active', tabNum === 1);
+    document.getElementById('btnTab2').classList.toggle('active', tabNum === 2);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // NAVIGASI SUBMENU LAPORAN HARIAN (2 SUBMENU)
+  function switchHarianSub(subNum) {
+    document.getElementById('harianSub1').style.display = (subNum === 1) ? 'block' : 'none';
+    document.getElementById('harianSub2').style.display = (subNum === 2) ? 'block' : 'none';
+
+    document.getElementById('badgeSubHarian1').classList.toggle('active', subNum === 1);
+    document.getElementById('badgeSubHarian2').classList.toggle('active', subNum === 2);
+  }
+
+  // =========================================================================
+  // LOGIKA TAB 1: LAPORAN ASTEKPAM
+  // =========================================================================
+  function goToAstekSubPage(pageNum) {
+    document.getElementById('astekSub1').style.display = (pageNum === 1) ? 'block' : 'none';
+    document.getElementById('astekSub2').style.display = (pageNum === 2) ? 'block' : 'none';
+
+    document.getElementById('badgeAstekSub1').classList.toggle('active', pageNum === 1);
+    document.getElementById('badgeAstekSub2').classList.toggle('active', pageNum === 2);
+  }
+
+  const canvas = document.getElementById('mainCanvas');
+  const ctx = canvas.getContext('2d');
+  let images = { bg: null, top: null, bottom: null };
+
+  const bgInput = document.getElementById('bgInput');
+  const imgTopInput = document.getElementById('imgTopInput');
+  const imgBottomInput = document.getElementById('imgBottomInput');
+  const shiftSelectBanner = document.getElementById('shiftSelectBanner');
+  const btnDownloadBanner = document.getElementById('btnDownloadBanner');
+  const DEFAULT_BG_URL = 'https://lh3.googleusercontent.com/d/1vhO7zPiXUqyKMVRjqe4ApRYLdxZAgM9g';
+
+  function loadDefaultBackground() {
+    const defaultBg = new Image();
+    defaultBg.crossOrigin = "anonymous";
+    defaultBg.onload = function() {
+      images.bg = defaultBg;
+      renderCanvas();
+    };
+    defaultBg.src = DEFAULT_BG_URL;
+  }
+
+  bgInput.addEventListener('change', (e) => loadImage(e, 'bg'));
+  imgTopInput.addEventListener('change', (e) => loadImage(e, 'top'));
+  imgBottomInput.addEventListener('change', (e) => loadImage(e, 'bottom'));
+  shiftSelectBanner.addEventListener('change', renderCanvas);
+
+  function loadImage(e, key) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          images[key] = img;
+          renderCanvas();
+        }
+        img.src = event.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function renderCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (images.bg) {
+      ctx.drawImage(images.bg, 0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    if (images.top) drawCoverImage(images.top, 180, 270, 720, 340);
+    if (images.bottom) drawCoverImage(images.bottom, 180, 625, 720, 340);
+
+    const shiftText = shiftSelectBanner.value;
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "italic bold 42px 'Arial Black', Gadget, sans-serif";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.5)";
+    ctx.shadowBlur = 6;
+    ctx.fillText("APEL SERAH TERIMA", canvas.width / 2, 175);
+
+    ctx.fillStyle = "#FFD700"; 
+    ctx.font = "italic bold 36px 'Arial Black', Gadget, sans-serif";
+    ctx.shadowBlur = 8;
+    ctx.fillText(shiftText, canvas.width / 2, 235);
+    ctx.shadowBlur = 0;
+  }
+
+  function drawCoverImage(img, x, y, w, h) {
+    let imgRatio = img.width / img.height;
+    let rectRatio = w / h;
+    let sw, sh, sx, sy;
+    if (imgRatio > rectRatio) {
+      sh = img.height;
+      sw = img.height * rectRatio;
+      sx = (img.width - sw) / 2;
+      sy = 0;
+    } else {
+      sw = img.width;
+      sh = img.width / rectRatio;
+      sx = 0;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  btnDownloadBanner.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = `TEMPLATE_${shiftSelectBanner.value.replace(/\s+/g, '_')}.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  loadDefaultBackground();
+
+  function getTanggalFormatted() {
+    const d = new Date();
+    const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    return hari[d.getDay()] + ", " + d.getDate() + " " + bulan[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  function generateReportAstekpam() {
+    var shift = document.getElementById('shiftReport').value;
+    var serahTerima = "";
+    if (shift === "PAGI") serahTerima = "Rupam Malam ke Rupam Pagi";
+    else if (shift === "SIANG") serahTerima = "Rupam Pagi ke Rupam Siang";
+    else if (shift === "MALAM") serahTerima = "Rupam Siang ke Rupam Malam";
+
+    var tahDalam = parseInt(document.getElementById('tahananDalam').value) || 0;
+    var napDalam = parseInt(document.getElementById('napiDalam').value) || 0;
+    var jmlDalam = tahDalam + napDalam;
+
+    var tahLuar = parseInt(document.getElementById('tahananLuar').value) || 0;
+    var napLuar = parseInt(document.getElementById('napiLuar').value) || 0;
+    var jmlLuar = tahLuar + napLuar;
+    var totalPenghuni = jmlDalam + jmlLuar;
+
+    var jmlRupam = parseInt(document.getElementById('jmlRupam').value) || 0;
+    var jmlPiket = parseInt(document.getElementById('jmlPiket').value) || 0;
+    var totalPersonil = jmlRupam + jmlPiket;
+
+    // Ambil nilai input rinci
+    var ketPenghuniLuar = document.getElementById('ketPenghuniLuar').value.trim();
+    var ketHadir = document.getElementById('ketHadir').value.trim();
+    var karupam = document.getElementById('karupam').value.trim();
+    var wakarupam = document.getElementById('wakarupam').value.trim();
+    var p2u1 = document.getElementById('p2u1').value.trim();
+    var p2u2 = document.getElementById('p2u2').value.trim();
+    var wismaBC = document.getElementById('wismaBC').value.trim();
+    var wismaD = document.getElementById('wismaD').value.trim();
+    var wismaE = document.getElementById('wismaE').value.trim();
+    var wismaAPagi = document.getElementById('wismaAPagi').value.trim();
+    var wismaASiang = document.getElementById('wismaASiang').value.trim();
+    var pos1 = document.getElementById('pos1').value.trim();
+    var pos2 = document.getElementById('pos2').value.trim();
+    var pos3 = document.getElementById('pos3').value.trim();
+    var pos4 = document.getElementById('pos4').value.trim();
+    var piketTambahan = document.getElementById('piketTambahan').value.trim();
+    var waspas = document.getElementById('waspas').value.trim();
+    var kplpPagi = document.getElementById('kplpPagi').value.trim();
+    var kplpSiang = document.getElementById('kplpSiang').value.trim();
+    var inventaris = document.getElementById('inventaris').value.trim();
+    var situasi = document.getElementById('situasi').value.trim();
+
+    var teks = "🚨 *LAPORAN ASTEKPAM " + shift + "* 🚨\n" +
+               "🏛️ *LAPAS KELAS IIA MAGELANG*\n" +
+               "------------------------------------------\n" +
+               "📅 *Hari/Tanggal:* " + getTanggalFormatted() + "\n\n" +
+               "Mohon izin melaporkan Astekpam dari *" + serahTerima + "* berjalan dengan aman, tertib, dan lengkap.\n\n" +
+               "👥 *A. JUMLAH PENGHUNI: " + totalPenghuni + " Orang*\n" +
+               "1. Penghuni di dalam Lapas: " + jmlDalam + " Orang\n" +
+               "   - Tahanan: " + tahDalam + " Orang\n" +
+               "   - Narapidana: " + napDalam + " Orang\n" +
+               "2. Penghuni di luar Lapas: " + jmlLuar + " Orang\n" +
+               "   - Tahanan: " + tahLuar + " Orang\n" +
+               "   - Narapidana: " + napLuar + " Orang\n" +
+               (ketPenghuniLuar ? "   - Keterangan: " + ketPenghuniLuar + "\n" : "") + "\n" +
+               "🛡️ *B. PERSONEL PENGAMANAN: " + totalPersonil + " Orang*\n" +
+               "1. Jumlah Rupam: " + jmlRupam + " Orang\n" +
+               "2. Jumlah Piket: " + jmlPiket + " Orang\n" +
+               "3. Jumlah Hadir: " + (document.getElementById('jmlHadir').value || "0") + " Orang " + (ketHadir ? "(" + ketHadir + ")" : "") + "\n\n" +
+               "📌 *Rincian Tugas Personel:*\n" +
+               (karupam ? "• Karupam: " + karupam + "\n" : "") +
+               (wakarupam ? "• Wakarupam: " + wakarupam + "\n" : "") +
+               (p2u1 || p2u2 ? "• P2U: " + [p2u1, p2u2].filter(Boolean).join(", ") + "\n" : "") +
+               (wismaBC ? "• Wisma BC: " + wismaBC + "\n" : "") +
+               (wismaD ? "• Wisma D: " + wismaD + "\n" : "") +
+               (wismaE ? "• Wisma E: " + wismaE + "\n" : "") +
+               (wismaAPagi ? "• Wisma A (Pagi): " + wismaAPagi + "\n" : "") +
+               (wismaASiang ? "• Wisma A (Siang): " + wismaASiang + "\n" : "") +
+               (pos1 || pos2 || pos3 || pos4 ? "• Pos Menara: " + [pos1 ? "Pos 1: "+pos1 : "", pos2 ? "Pos 2: "+pos2 : "", pos3 ? "Pos 3: "+pos3 : "", pos4 ? "Pos 4: "+pos4 : ""].filter(Boolean).join(", ") + "\n" : "") +
+               (piketTambahan ? "• Petugas Piket: " + piketTambahan + "\n" : "") +
+               (waspas ? "• Perwira Pengawas: " + waspas + "\n" : "") +
+               (kplpPagi || kplpSiang ? "• Staf KPLP: " + [kplpPagi ? "Pagi: "+kplpPagi : "", kplpSiang ? "Siang: "+kplpSiang : ""].filter(Boolean).join(", ") + "\n" : "") + "\n" +
+               "📋 *C. CATATAN / SITUASI*\n" +
+               "1. Kondisi Barang Inventaris: " + (inventaris || "-") + "\n" +
+               "2. Situasi Lapas: " + (situasi || "-") + "\n\n" +
+               "Demikian dilaporkan, terima kasih.";
+
+    document.getElementById('outputAstekpam').value = teks;
+    document.getElementById('resultAreaAstekpam').style.display = 'block';
+  }
+
+  function sendToWhatsAppAstekpam() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(document.getElementById("outputAstekpam").value), "_blank");
+  }
+
+  function copyToClipboardAstekpam() {
+    var copyText = document.getElementById("outputAstekpam");
+    navigator.clipboard.writeText(copyText.value).then(function() {
+      var notice = document.getElementById("copiedNoticeAstekpam");
+      notice.style.display = "block";
+      setTimeout(function(){ notice.style.display = "none"; }, 2000);
+    });
+  }
+
+
+  // =========================================================================
+  // LOGIKA TAB 2: LAPORAN KEGIATAN & KEAMANAN
+  // =========================================================================
+  const posReguPengamanan = [
+    "Pintu Utama", "Wisma Bougenville", "Wisma Cempaka", 
+    "Wisma Dahlia", "Wisma Edelweis", "Pos I", "Pos II", "Pos III", "Pos IV"
+  ];
+
+  const structureData = {
+    "KESATUAN PENGAMANAN LAPAS (KPLP)": ["Wisma Anggrek"],
+    "REGU PENGAMANAN I": posReguPengamanan,
+    "REGU PENGAMANAN II": posReguPengamanan,
+    "REGU PENGAMANAN III": posReguPengamanan,
+    "REGU PENGAMANAN IV": posReguPengamanan,
+    "SEKSI BIMBINGAN NARAPIDANA / ANAK DIDIK": ["Subseksi Registrasi", "Subseksi Bimbingan Kemasyarakatan dan Perawatan"],
+    "SEKSI KEGIATAN KERJA": ["Subseksi Bimbingan Kerja dan Pengolahan Hasil Kerja", "Subseksi Sarana Kerja"],
+    "SEKSI ADMINISTRASI KEAMANAN DAN KETERTIBAN": ["Subseksi Pelaporan dan Tata Tertib", "Subseksi Keamanan"],
+    "SUBBAGIAN TATA USAHA": ["Urusan Kepegawaian dan Keuangan", "Urusan Umum"]
+  };
+
+  const flexibleUnits = [
+    "KESATUAN PENGAMANAN LAPAS (KPLP)",
+    "REGU PENGAMANAN I",
+    "REGU PENGAMANAN II",
+    "REGU PENGAMANAN III",
+    "REGU PENGAMANAN IV",
+    "SEKSI ADMINISTRASI KEAMANAN DAN KETERTIBAN"
+  ];
+
+  window.onload = function() {
+    // Set default tanggal hari ini
+    document.getElementById('tglKegiatan').valueAsDate = new Date();
+    document.getElementById('tglPengamanan').valueAsDate = new Date();
+    
+    // Inisialisasi dropdown Eselon IV
+    let e4Select = document.getElementById('eselon4');
+    for (let key in structureData) {
+      let opt = document.createElement('option');
+      opt.value = key;
+      opt.innerHTML = key;
+      e4Select.appendChild(opt);
+    }
+  };
+
+  function onEselon4Change() {
+    let selectedE4 = document.getElementById('eselon4').value;
+    let e5Select = document.getElementById('eselon5');
+    let infoBadge = document.getElementById('unitInfoBadge');
+    
+    e5Select.innerHTML = '<option value="">-- Pilih Subseksi / Urusan / Pos (Pilihan) --</option>';
+
+    if (selectedE4 && structureData[selectedE4] && structureData[selectedE4].length > 0) {
+      structureData[selectedE4].forEach(function(item) {
+        let opt = document.createElement('option');
+        opt.value = item;
+        opt.innerHTML = item;
+        e5Select.appendChild(opt);
+      });
+      e5Select.disabled = false;
+    } else {
+      e5Select.disabled = true;
+    }
+
+    if (flexibleUnits.includes(selectedE4)) {
+      infoBadge.classList.remove('d-none');
+    } else {
+      infoBadge.classList.add('d-none');
+    }
+  }
+
+  function addPetugasField() {
+    let container = document.getElementById('containerPetugas');
+    let div = document.createElement('div');
+    div.className = 'input-group mb-2';
+    div.innerHTML = `
+      <input type="text" class="form-control input-petugas" placeholder="Masukkan nama petugas...">
+      <button class="btn btn-outline-danger" onclick="removeField(this)"><i class="fa-solid fa-trash"></i></button>
+    `;
+    container.appendChild(div);
+    updateTrashButtons('containerPetugas');
+  }
+
+  function removeField(btn) {
+    let parent = btn.closest('.input-group');
+    let containerId = parent.parentElement.id;
+    parent.remove();
+    updateTrashButtons(containerId);
+  }
+
+  function updateTrashButtons(containerId) {
+    let container = document.getElementById(containerId);
+    let groups = container.querySelectorAll('.input-group');
+    groups.forEach((g) => {
+      let btn = g.querySelector('.btn-outline-danger');
+      if (btn) {
+        if (groups.length > 1) btn.classList.remove('d-none');
+        else btn.classList.add('d-none');
+      }
+    });
+  }
+
+  function getTimeGreeting() {
+    let hour = new Date().getHours();
+    if (hour >= 4 && hour < 11) return "Selamat Pagi";
+    if (hour >= 11 && hour < 15) return "Selamat Siang";
+    if (hour >= 15 && hour < 18) return "Selamat Sore";
+    return "Selamat Malam";
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+    let d = new Date(dateStr);
+    let days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    let months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    return `${days[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function generateReportKegiatan() {
+    let e4 = document.getElementById('eselon4').value;
+    let e5 = document.getElementById('eselon5').value;
+    let tgl = document.getElementById('tglKegiatan').value;
+    let kegiatan = document.getElementById('namaKegiatan').value;
+    let catatanExtra = document.getElementById('catatanTambahan').value;
+    let instansiVal = document.getElementById('instansiKegiatan').value || "-";
+    let jmlWBP = document.getElementById('jumlahWBP').value || "0";
+
+    let greeting = getTimeGreeting();
+    let formattedDate = formatDate(tgl);
+
+    let petugasInputs = document.querySelectorAll('.input-petugas');
+    let listPetugas = [];
+    petugasInputs.forEach(i => { if (i.value.trim() !== "") listPetugas.push(i.value.trim()); });
+
+    let report = "";
+    if (e4) report += `*${e4}*\n`;
+    if (e5) report += `*${e5}*\n`;
+    report += `━━━━━━━━━━━━━━━━━━━━\n`;
+    report += `${greeting}, izin melaporkan pelaksanaan kegiatan:\n \n`;
+    report += `📅 Hari, Tanggal: ${formattedDate}\n`;
+    report += `📝 Kegiatan: ${kegiatan || '-'}\n`;
+    report += `👮 Petugas:\n`;
+    
+    if (listPetugas.length > 0) {
+      listPetugas.forEach(p => { report += `  • ${p}\n`; });
+    } else {
+      report += `  • -\n`;
+    }
+
+    report += `🤝 Instansi Eksternal:\n`;
+    report += `  • ${instansiVal}\n`;
+    report += `👥 Jumlah WBP: ${jmlWBP} Orang\n \n`;
+    report += `📋 Catatan:\n`;
+    report += `${catatanExtra || '-'}\n \n`;
+    report += `Demikian laporan ini disampaikan. Atas perhatian yang diberikan kami ucapkan Terima kasih.`;
+
+    document.getElementById('outputReportKegiatan').innerText = report;
+    document.getElementById('resultAreaKegiatan').classList.remove('d-none');
+  }
+
+  function copyToClipboardKegiatan() {
+    navigator.clipboard.writeText(document.getElementById('outputReportKegiatan').innerText).then(() => {
+      alert('Laporan berhasil disalin!');
+    });
+  }
+
+  function sendToWhatsAppKegiatan() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(document.getElementById('outputReportKegiatan').innerText), '_blank');
+  }
+
+
+  // =========================================================================
+  // LOGIKA SUBMENU: LAPORAN KEAMANAN
+  // =========================================================================
+  function generateReportPengamanan() {
+    let regu = document.getElementById('pengamananRegu').value;
+    let pos = document.getElementById('pengamananPos').value;
+    let tgl = document.getElementById('tglPengamanan').value;
+    let petugas = document.getElementById('pengamananPetugas').value;
+    let isi = document.getElementById('pengamananIsi').value;
+
+    let formattedDate = formatDate(tgl);
+    let greeting = getTimeGreeting();
+
+    let report = `*${regu}*\n`;
+    if (pos) report += `*${pos}*\n`;
+    report += `━━━━━━━━━━━━━━━━━━━━\n`;
+    report += `📅 Hari, Tanggal : ${formattedDate}\n`;
+    report += `👮 Petugas Jaga: ${petugas || '-'}\n \n`;
+    report += `${greeting}, izin melaporkan ${isi || '-'}\n \n`;
+    report += `Demikian laporan ini disampaikan. Atas perhatian yang diberikan, kami ucapkan Terima kasih.`;
+
+    document.getElementById('outputReportPengamanan').innerText = report;
+    document.getElementById('resultAreaPengamanan').classList.remove('d-none');
+  }
+
+  function copyToClipboardPengamanan() {
+    navigator.clipboard.writeText(document.getElementById('outputReportPengamanan').innerText).then(() => {
+      alert('Laporan berhasil disalin!');
+    });
+  }
+
+  function sendToWhatsAppPengamanan() {
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(document.getElementById('outputReportPengamanan').innerText), '_blank');
+  }
+</script>
+</body>
+</html>
